@@ -19,14 +19,15 @@ export function useScrollAnimations() {
     const magnets = document.querySelectorAll('.magnetic-wrap');
 
     magnets.forEach((magnet) => {
-      const handleMouseMove = (e: MouseEvent) => {
+      const handleMouseMove = (e: Event) => {
+        const mouseEvent = e as MouseEvent;
         const bounding = magnet.getBoundingClientRect();
         const magnetsStrength = 20;
         const magnetButtonArea = magnet.querySelector('a');
 
         if (magnetButtonArea) {
-          const newX = ((e.clientX - bounding.left) / magnet.clientWidth) - 0.5;
-          const newY = ((e.clientY - bounding.top) / magnet.clientHeight) - 0.5;
+          const newX = ((mouseEvent.clientX - bounding.left) / magnet.clientWidth) - 0.5;
+          const newY = ((mouseEvent.clientY - bounding.top) / magnet.clientHeight) - 0.5;
 
           (magnetButtonArea as HTMLElement).style.transform = 
             `translate(${newX * magnetsStrength}px, ${newY * magnetsStrength}px)`;
